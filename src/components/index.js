@@ -3,3 +3,7 @@ export { default as Input } from './Input';
 export { default as ShowroomCard } from './ShowroomCard';
 export { default as MetricPill } from './MetricPill';
 export { default as Layout } from './Layout';
+export { default as GsapSneakerHero } from './GsapSneakerHero';
+export { default as VaultCounter } from './VaultCounter';
+export { default as ScannerOverlay } from './ScannerOverlay';
+export { default as AnimatedSection } from './AnimatedSection';

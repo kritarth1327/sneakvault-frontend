@@ -9,7 +9,7 @@ export default function Button({
   const baseStyles = 'font-semibold transition-smooth rounded-lg disabled:opacity-50 disabled:cursor-not-allowed';
   
   const variants = {
-    primary: 'bg-primary text-on-primary hover:bg-opacity-90 active:scale-95',
+    primary: 'bg-accent text-black hover:brightness-110 active:scale-95',
     secondary: 'border border-outline-variant text-on-surface hover:border-primary hover:text-primary',
     ghost: 'text-on-surface hover:bg-surface-container-high',
   };

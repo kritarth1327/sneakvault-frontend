@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useCallback } from 'react';
 import api from '../utils/api';
 import { transformSneakers, transformSneaker } from '../utils/dataTransform';
 
@@ -7,25 +7,23 @@ export function useSneakers() {
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState(null);
 
-  useEffect(() => {
-    fetchSneakers();
-  }, []);
-
-  const fetchSneakers = async () => {
+  const fetchSneakers = useCallback(async () => {
     try {
       setLoading(true);
       setError(null);
       const response = await api.get('/sneakers');
-      // Transform all sneakers through data layer
       const transformedSneakers = transformSneakers(response.data);
       setSneakers(transformedSneakers);
     } catch (err) {
       setError(err.message);
-      console.error('Error fetching sneakers:', err);
     } finally {
       setLoading(false);
     }
-  };
+  }, []);
+
+  useEffect(() => {
+    fetchSneakers();
+  }, [fetchSneakers]);
 
   return { sneakers, loading, error, refetch: fetchSneakers };
 }
@@ -35,27 +33,24 @@ export function useSneaker(id) {
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState(null);
 
-  useEffect(() => {
-    if (id) {
-      fetchSneaker();
-    }
-  }, [id]);
-
-  const fetchSneaker = async () => {
+  const fetchSneaker = useCallback(async () => {
+    if (!id) return;
     try {
       setLoading(true);
       setError(null);
       const response = await api.get(`/sneakers/${id}`);
-      // Transform single sneaker through data layer
       const transformedSneaker = transformSneaker(response.data);
       setSneaker(transformedSneaker);
     } catch (err) {
       setError(err.message);
-      console.error('Error fetching sneaker:', err);
     } finally {
       setLoading(false);
     }
-  };
+  }, [id]);
+
+  useEffect(() => {
+    fetchSneaker();
+  }, [fetchSneaker]);
 
   return { sneaker, loading, error, refetch: fetchSneaker };
 }

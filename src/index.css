@@ -2,7 +2,8 @@
 @import 'tailwindcss/components';
 @import 'tailwindcss/utilities';
 
-@import url('https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700;800&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&display=swap');
 
 * {
   -webkit-font-smoothing: antialiased;
@@ -14,55 +15,113 @@ html, body {
   width: 100%;
   margin: 0;
   padding: 0;
+  background-color: #0d0d0d;
+  color: #f5f5f5;
+}
+
+html {
+  scroll-behavior: smooth;
 }
 
 #root {
-  height: 100%;
+  min-height: 100%;
   width: 100%;
+}
+
+/* Visible keyboard focus ring across interactive controls */
+:focus-visible {
+  outline: 2px solid rgba(255, 255, 255, 0.85);
+  outline-offset: 2px;
 }
 
 /* Custom scrollbar for dark theme */
 ::-webkit-scrollbar {
-  width: 8px;
-  height: 8px;
+  width: 5px;
+  height: 5px;
 }
 
 ::-webkit-scrollbar-track {
-  background: #0e0e0e;
+  background: #0d0d0d;
 }
 
 ::-webkit-scrollbar-thumb {
-  background: #444748;
-  border-radius: 4px;
+  background: #262626;
+  border-radius: 3px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: #8e9192;
+  background: #404040;
 }
 
-/* Smooth transitions for interactive elements */
 @layer components {
   .transition-smooth {
     @apply transition-all duration-300 ease-in-out;
   }
 
   .surface-card {
-    @apply bg-surface-container border border-outline-variant rounded-lg;
+    @apply bg-surface-low border border-white/10 rounded-xl;
   }
 
-  .button-primary {
-    @apply bg-primary text-on-primary px-6 py-3 rounded-lg font-semibold text-body-md transition-smooth hover:bg-opacity-90 active:scale-95;
+  .sneaker-image-stage {
+    isolation: isolate;
+    background-color: #f5f5f2;
   }
 
-  .button-secondary {
-    @apply border border-outline-variant text-on-surface px-6 py-3 rounded-lg font-semibold text-body-md transition-smooth hover:border-primary hover:text-primary;
+  .glass {
+    @apply bg-surface-low/80 backdrop-blur-xl border border-white/10;
   }
 
-  .input-base {
-    @apply bg-transparent border-b border-outline-variant text-on-surface text-body-md focus:border-primary focus:outline-none transition-smooth px-0 py-2;
+  .glass-header {
+    @apply bg-surface/80 backdrop-blur-xl border-b border-white/10;
   }
 
-  .label-text {
-    @apply text-label-sm text-on-surface-variant uppercase tracking-wider;
+  .text-glow-white {
+    text-shadow: 0 0 30px rgba(255, 255, 255, 0.2);
+  }
+
+  /* 3D card tilt base */
+  .card-3d {
+    perspective: 1000px;
+  }
+
+  .card-3d-inner {
+    transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.3s ease;
+  }
+
+  .card-3d:hover .card-3d-inner {
+    transform: translateY(-4px);
+  }
+}
+
+/* Clean Laser scan line */
+.scanner-laser {
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, #ffffff, transparent);
+  box-shadow: 0 0 15px 2px rgba(255, 255, 255, 0.7);
+  z-index: 10;
+}
+
+/* Minimalist dot grid background */
+.bg-grid {
+  background-image: radial-gradient(rgba(255, 255, 255, 0.08) 1px, transparent 1px);
+  background-size: 32px 32px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+
+  .card-3d:hover .card-3d-inner {
+    transform: none;
   }
 }
